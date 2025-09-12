@@ -35,29 +35,47 @@ public class Jogo {
                 continue;
             }
             
-            System.out.println("\n=== Turno do jogador: " + jogador.getNome() + " ===");
-            System.out.println("Energia atual: " + jogador.getEnergia());
-            System.out.println("Posição atual: " + jogador.getPosicao());
-            System.out.println("\nPressione ENTER para rolar o dado...");
+            util.ConsoleUtil.limparConsole();
+            util.ConsoleUtil.imprimirDevagar("\n=== Turno do jogador: " + jogador.getNome() + " ===");
+            util.ConsoleUtil.imprimirDevagar("Mamífero: " + jogador.getTipo());
+            util.ConsoleUtil.imprimirDevagar("Energia atual: " + jogador.getEnergia());
+            util.ConsoleUtil.imprimirDevagar("Posição atual: " + jogador.getPosicao());
+            util.ConsoleUtil.imprimirDevagar("\nPressione ENTER para rolar o dado...");
             scanner.nextLine();
             
+            util.ConsoleUtil.imprimirDevagar("Rolando o dado", 200);
+            for (int i = 0; i < 3; i++) {
+                System.out.print(".");
+                util.ConsoleUtil.pausar(500);
+            }
+            System.out.println();
+            
             int valorDado = dado.rolar();
-            System.out.println("Valor do dado: " + valorDado);
+            util.ConsoleUtil.pausar(500);
+            util.ConsoleUtil.imprimirDevagar("Valor do dado: " + valorDado);
             
             // Move o jogador
             int novaPosicao = jogador.getPosicao() + valorDado;
             jogador.setPosicao(novaPosicao);
             
+            util.ConsoleUtil.pausar(1000);
+            util.ConsoleUtil.imprimirDevagar("Movendo " + valorDado + " casas...", 100);
+            util.ConsoleUtil.pausar(500);
+            
             // Aplica o efeito da casa
             Casa casaAtual = tabuleiro.getCasa(novaPosicao);
+            util.ConsoleUtil.imprimirDevagar("Caiu em uma casa de " + casaAtual.getTipo());
+            util.ConsoleUtil.pausar(500);
+            
             casaAtual.aplicarEfeito(jogador);
             
-            System.out.println("Caiu em uma casa de " + casaAtual.getTipo());
-            System.out.println("Energia após efeito: " + jogador.getEnergia());
+            util.ConsoleUtil.pausar(500);
+            util.ConsoleUtil.imprimirDevagar("Energia após efeito: " + jogador.getEnergia());
             
             // Verifica se o jogador morreu
             if (!jogador.estaVivo()) {
-                System.out.println(jogador.getNome() + " ficou sem energia e foi eliminado!");
+                util.ConsoleUtil.pausar(1000);
+                util.ConsoleUtil.imprimirDevagar("\n☠️  " + jogador.getNome() + " ficou sem energia e foi eliminado! ☠️", 100);
             }
             
             // Verifica se só resta um jogador vivo
@@ -88,14 +106,21 @@ public class Jogo {
             .findFirst()
             .orElse(null);
             
+        util.ConsoleUtil.pausar(2000);
+        util.ConsoleUtil.limparConsole();
+            
         if (vencedor != null) {
-            System.out.println("\n=== FIM DE JOGO ===");
-            System.out.println("Vencedor: " + vencedor.getNome());
-            System.out.println("Energia final: " + vencedor.getEnergia());
+            util.ConsoleUtil.imprimirDevagar("\n🏆 === FIM DE JOGO === 🏆", 100);
+            util.ConsoleUtil.pausar(1000);
+            util.ConsoleUtil.imprimirDevagar("\nVencedor: " + vencedor.getNome());
+            util.ConsoleUtil.imprimirDevagar("Mamífero: " + vencedor.getTipo());
+            util.ConsoleUtil.imprimirDevagar("Energia final: " + vencedor.getEnergia());
         } else {
-            System.out.println("\n=== EMPATE ===");
-            System.out.println("Todos os jogadores foram eliminados!");
+            util.ConsoleUtil.imprimirDevagar("\n💀 === EMPATE === 💀", 100);
+            util.ConsoleUtil.pausar(1000);
+            util.ConsoleUtil.imprimirDevagar("\nTodos os jogadores foram eliminados!", 100);
         }
+        util.ConsoleUtil.pausar(2000);
     }
     
     public static void main(String[] args) {

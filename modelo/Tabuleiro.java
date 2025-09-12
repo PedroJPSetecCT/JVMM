@@ -15,8 +15,21 @@ public class Tabuleiro {
     
     private void inicializarCasas() {
         for (int i = 0; i < NUMERO_CASAS; i++) {
-            // Alterna entre ALIMENTO e AMEACA
-            TipoCasa tipo = (i % 2 == 0) ? TipoCasa.ALIMENTO : TipoCasa.AMEACA;
+            // Distribui os tipos de casa em um padrão regular
+            TipoCasa tipo;
+            switch (i % 4) {
+                case 0:
+                    tipo = TipoCasa.ALIMENTO;
+                    break;
+                case 1:
+                    tipo = TipoCasa.AMEACA;
+                    break;
+                case 2:
+                    tipo = TipoCasa.EVENTO;
+                    break;
+                default:
+                    tipo = TipoCasa.VAZIA;
+            }
             casas.add(new Casa(tipo, i));
         }
     }
