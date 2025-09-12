@@ -39,6 +39,7 @@ public class Jogo {
             util.ConsoleUtil.imprimirDevagar("\n=== Turno do jogador: " + jogador.getNome() + " ===");
             util.ConsoleUtil.imprimirDevagar("Mamífero: " + jogador.getTipo());
             util.ConsoleUtil.imprimirDevagar("Energia atual: " + jogador.getEnergia());
+            util.ConsoleUtil.imprimirDevagar("Conhecimento: " + jogador.getConhecimento());
             util.ConsoleUtil.imprimirDevagar("Posição atual: " + jogador.getPosicao());
             util.ConsoleUtil.imprimirDevagar("\nPressione ENTER para rolar o dado...");
             scanner.nextLine();
@@ -67,7 +68,7 @@ public class Jogo {
             util.ConsoleUtil.imprimirDevagar("Caiu em uma casa de " + casaAtual.getTipo());
             util.ConsoleUtil.pausar(500);
             
-            casaAtual.aplicarEfeito(jogador);
+            casaAtual.aplicarEfeito(jogador, scanner);
             
             util.ConsoleUtil.pausar(500);
             util.ConsoleUtil.imprimirDevagar("Energia após efeito: " + jogador.getEnergia());
@@ -115,6 +116,8 @@ public class Jogo {
             util.ConsoleUtil.imprimirDevagar("\nVencedor: " + vencedor.getNome());
             util.ConsoleUtil.imprimirDevagar("Mamífero: " + vencedor.getTipo());
             util.ConsoleUtil.imprimirDevagar("Energia final: " + vencedor.getEnergia());
+            util.ConsoleUtil.imprimirDevagar("Conhecimento: " + vencedor.getConhecimento());
+            util.ConsoleUtil.imprimirDevagar("Pontuação Total: " + vencedor.getPontuacaoTotal());
         } else {
             util.ConsoleUtil.imprimirDevagar("\n💀 === EMPATE === 💀", 100);
             util.ConsoleUtil.pausar(1000);

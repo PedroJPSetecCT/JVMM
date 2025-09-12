@@ -14,23 +14,34 @@ public class Tabuleiro {
     }
     
     private void inicializarCasas() {
+        GerenciadorQuiz gerenciadorQuiz = new GerenciadorQuiz();
+        
         for (int i = 0; i < NUMERO_CASAS; i++) {
-            // Distribui os tipos de casa em um padrão regular
             TipoCasa tipo;
-            switch (i % 4) {
-                case 0:
-                    tipo = TipoCasa.ALIMENTO;
-                    break;
-                case 1:
-                    tipo = TipoCasa.AMEACA;
-                    break;
-                case 2:
-                    tipo = TipoCasa.EVENTO;
-                    break;
-                default:
-                    tipo = TipoCasa.VAZIA;
+            
+            // Casas de QUIZ nos cantos (0, 6, 12, 18)
+            if (i % 6 == 0) {
+                tipo = TipoCasa.QUIZ;
             }
-            casas.add(new Casa(tipo, i));
+            // Casas de DICA antes dos QUIZ (5, 11, 17, 23)
+            else if ((i + 1) % 6 == 0) {
+                tipo = TipoCasa.DICA;
+            }
+            // Outras casas seguem o padrão alternado
+            else {
+                switch (i % 3) {
+                    case 0:
+                        tipo = TipoCasa.ALIMENTO;
+                        break;
+                    case 1:
+                        tipo = TipoCasa.AMEACA;
+                        break;
+                    default:
+                        tipo = TipoCasa.EVENTO;
+                }
+            }
+            
+            casas.add(new Casa(tipo, i, gerenciadorQuiz));
         }
     }
     

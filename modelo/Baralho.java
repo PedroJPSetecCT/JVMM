@@ -17,23 +17,42 @@ public class Baralho {
     }
     
     private void inicializarCartas() {
-        // Cartas de Alimento
-        adicionarCarta(TipoCarta.ALIMENTO, "Cardume de Peixes", "Um abundante cardume cruza seu caminho!");
-        adicionarCarta(TipoCarta.ALIMENTO, "Banco de Plâncton", "Uma rica fonte de alimento marinho!");
-        adicionarCarta(TipoCarta.ALIMENTO, "Lula Gigante", "Uma refeição substancial aparece!");
+        switch (nome) {
+            case "ALIMENTO":
+                // Cartas de Alimento
+                adicionarCarta(TipoCarta.ALIMENTO, "Cardume de Peixes", "Um abundante cardume cruza seu caminho!");
+                adicionarCarta(TipoCarta.ALIMENTO, "Banco de Plâncton", "Uma rica fonte de alimento marinho!");
+                adicionarCarta(TipoCarta.ALIMENTO, "Lula Gigante", "Uma refeição substancial aparece!");
+                adicionarCarta(TipoCarta.ALIMENTO, "Recife de Coral", "Um recife cheio de pequenos peixes!");
+                adicionarCarta(TipoCarta.ALIMENTO, "Banco de Sardinhas", "Um grande banco de sardinhas aparece!");
+                break;
+                
+            case "AMEACA":
+                // Cartas de Ameaça
+                adicionarCarta(TipoCarta.AMEACA, "Rede de Pesca", "Cuidado com as redes dos pescadores!");
+                adicionarCarta(TipoCarta.AMEACA, "Vazamento de Óleo", "A poluição afeta sua saúde!");
+                adicionarCarta(TipoCarta.AMEACA, "Predador Natural", "Um predador está à espreita!");
+                adicionarCarta(TipoCarta.AMEACA, "Lixo Plástico", "Você encontrou lixo plástico no oceano!");
+                adicionarCarta(TipoCarta.AMEACA, "Barco a Motor", "Um barco barulhento se aproxima!");
+                break;
+                
+            case "EVENTO":
+                // Eventos Bons
+                adicionarCarta(TipoCarta.EVENTO_BOM, "Corrente Favorável", "A corrente marinha te ajuda a economizar energia!");
+                adicionarCarta(TipoCarta.EVENTO_BOM, "Água Limpa", "Águas claras facilitam sua navegação!");
+                adicionarCarta(TipoCarta.EVENTO_BOM, "Grupo Amigável", "Você encontrou outros mamíferos marinhos!");
+                // Eventos Ruins
+                adicionarCarta(TipoCarta.EVENTO_RUIM, "Tempestade", "Uma tempestade dificulta sua movimentação!");
+                adicionarCarta(TipoCarta.EVENTO_RUIM, "Águas Turvas", "A visibilidade está muito baixa!");
+                adicionarCarta(TipoCarta.EVENTO_RUIM, "Corrente Contrária", "A corrente está contra você!");
+                break;
+                
+            default:
+                throw new IllegalStateException("Tipo de baralho inválido: " + nome);
+        }
         
-        // Cartas de Ameaça
-        adicionarCarta(TipoCarta.AMEACA, "Rede de Pesca", "Cuidado com as redes dos pescadores!");
-        adicionarCarta(TipoCarta.AMEACA, "Vazamento de Óleo", "A poluição afeta sua saúde!");
-        adicionarCarta(TipoCarta.AMEACA, "Predador Natural", "Um predador está à espreita!");
-        
-        // Eventos Bons
-        adicionarCarta(TipoCarta.EVENTO_BOM, "Corrente Favorável", "A corrente marinha te ajuda a economizar energia!");
-        adicionarCarta(TipoCarta.EVENTO_BOM, "Água Limpa", "Águas claras facilitam sua navegação!");
-        
-        // Eventos Ruins
-        adicionarCarta(TipoCarta.EVENTO_RUIM, "Tempestade", "Uma tempestade dificulta sua movimentação!");
-        adicionarCarta(TipoCarta.EVENTO_RUIM, "Águas Turvas", "A visibilidade está muito baixa!");
+        // Embaralha as cartas logo após criar
+        embaralhar();
     }
     
     private void adicionarCarta(TipoCarta tipo, String titulo, String descricao) {
